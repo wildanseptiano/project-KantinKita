@@ -1,0 +1,56 @@
+if(isset($_POST['action']) && $_POST['action'] == 'add_produk'){
+
+    $nama_produk = $_POST['nama_produk'];
+    $harga = $_POST['harga'];
+    $stok = $_POST['stok'];
+    $deskripsi = $_POST['deskripsi'];
+    $id_kantin = $_POST['id_kantin'];
+
+    // =====================
+    // UPLOAD GAMBAR
+    // =====================
+
+    $nama_file = $_FILES['gambar']['name'];
+    $tmp_file = $_FILES['gambar']['tmp_name'];
+
+    // bikin nama unik
+    $nama_baru = time() . '_' . $nama_file;
+
+    // folder tujuan
+    $folder = "uploads/" . $nama_baru;
+
+    // pindahkan file
+    move_uploaded_file($tmp_file, $folder);
+
+    // =====================
+    // INSERT DATABASE
+    // =====================
+
+    mysqli_query($conn, "
+        INSERT INTO produk
+        (
+            id_kantin,
+            nama_produk,
+            harga,
+            stok,
+            deskripsi,
+            gambar
+        )
+        VALUES
+        (
+            '$id_kantin',
+            '$nama_produk',
+            '$harga',
+            '$stok',
+            '$deskripsi',
+            '$nama_baru'
+        )
+    ");
+
+    echo "
+    <script>
+        alert('Produk berhasil ditambahkan!');
+        window.location='DashboardPenjual.php';
+    </script>
+    ";
+}
